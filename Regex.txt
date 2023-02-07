@@ -1,0 +1,22 @@
+Multi-line comment
+{(([^{}]|[\r\n\s])*)}[\s(\r|\n)]*(function|procedure)\s*(\w+)([^{]*)
+| $4 | $1 |$2
+
+Single-line comment followed by a routine declaration
+{(([^{}]|[\r\n\s])*)}\r\n\s*(function|procedure)\s*(\w+)[^\r\n]*(\r\n)
+| $4 | $1 | $5
+eg, 
+{ These functions will affect all views on this buffer. }
+function GetBlockAfter: TOTACharPos;
+
+Extract method name
+\s*(function|procedure)\s*(\w+)[^\r\n]*(\r\n)
+| $2 | |$3
+
+Extract property name, read only...
+\s*(property)\s*(\w+)[^\r\n]*(\r\n)
+| $2 | Calls Get$2. | $3
+Example
+   property Character: Char read GetCharacter;
+
+Multi-line comment starting with ///
