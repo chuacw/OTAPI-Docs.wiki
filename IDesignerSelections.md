@@ -1,5 +1,5 @@
 ## Description
-
+IDesignerSelections represents a list of persistent objects.
 ## Hierarchy
 Up to Parent: [IInterface](IInterface)
 

@@ -30,8 +30,23 @@ Up to Parent: [TNotifierObject](TNotifierObject)
 ## Methods
 | Method | Description |
 | ------------- | ------------- |
+| AllowedEvents: TCodeEditorEvents |
+| AllowedGutterStages: TPaintGutterStages |
+| AllowedLineStages: TPaintLineStages |
+| UIOptions: TCodeEditorUIOptions |
 
 ## Properties
 | Property | Description |
 | ------------- | ------------- |
-There are no properties.
+| OnEditorScrolled: TEditorScrolledEvent read FEditorScrolled write FEditorScrolled |
+| OnEditorResized: TEditorResizedEvent read FEditorResized write FEditorResized; |
+| OnEditorElided: TEditorElidedEvent read FEditorElided write FEditorElided; |
+| OnEditorUnElided: TEditorElidedEvent read FEditorUnElided write FEditorUnElided; |
+| OnEditorMouseDown: TEditorMouseDownEvent read FEditorMouseDown write FEditorMouseDown; |
+| OnEditorMouseUp: TEditorMouseUpEvent read FEditorMouseUp write FEditorMouseUp; |
+| OnEditorMouseMove: TEditorMouseMoveEvent read FEditorMouseMove write FEditorMouseMove; |
+| OnEditorBeginPaint: TEditorBeginPaintEvent read FEditorBeginPaint write FEditorBeginPaint; |
+| OnEditorEndPaint: TEditorEndPaintEvent read FEditorEndPaint write FEditorEndPaint; |
+| OnEditorPaintGutter: TEditorPaintGutterEvent read FEditorPaintGutter write FEditorPaintGutter; |
+| OnEditorPaintLine: TEditorPaintLineEvent read FEditorPaintLine write FEditorPaintLine; |
+| OnEditorPaintText: TEditorPaintTextEvent read FEditorPaintText write FEditorPaintText; |

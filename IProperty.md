@@ -1,4 +1,5 @@
 ## Description
+IProperty is the interface that the Object Inspector uses to communicate with property editors.
 
 ## Hierarchy
 Up to Parent: [IInterface](IInterface)

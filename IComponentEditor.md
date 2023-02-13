@@ -1,5 +1,5 @@
 ## Description
-
+IComponentEditor is the interface that the form designer uses to communicate with component editors.
 ## Hierarchy
 Up to Parent: [IInterface](IInterface)
 
