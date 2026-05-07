@@ -13,3 +13,21 @@ Up to Parent: [IOTASourceEditor180](IOTASourceEditor180)
 
 ## Properties
 There are no properties.
+
+## Example
+The following example extracts an IOTASourceEditor from an IOTAModule.
+```
+function GetSourceEditor(const AModule: IOTAModule): IOTASourceEditor;
+var
+  I: Integer;
+  Editor: IOTAEditor;
+begin
+  Result := nil;
+  for I := 0 to AModule.GetModuleFileCount - 1 do
+  begin
+    Editor := AModule.GetModuleFileEditor(I);
+    if Supports(Editor, IOTASourceEditor, Result) then
+      Exit;
+  end;
+end;
+```
