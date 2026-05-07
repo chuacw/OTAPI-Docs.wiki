@@ -9,7 +9,10 @@ Up to Parent: [IOTAProjectOptionsConfigurations230](IOTAProjectOptionsConfigurat
 ## Properties
 | Property | Description |
 | ------------- | ------------- |
-There are no properties.
+| ActiveConfiguration | The active build configuration |
+| BaseConfiguration | The base build configuration |
+| ConfigurationCount | The number of configurations available |
+| Configurations[Index: Integer] | Configurations by index |
 ## Example
 ```
 ...
