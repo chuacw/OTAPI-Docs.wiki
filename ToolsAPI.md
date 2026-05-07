@@ -135,6 +135,7 @@ It allows you to [extend the RAD Studio IDE](http://docwiki.embarcadero.com/RADS
 | [IOTAEditOptions](IOTAEditOptions) | interface([IOTAEditOptions60](IOTAEditOptions60)) | 
 | [IOTAEditOptions60](IOTAEditOptions60) | interface([IUnknown](IUnknown)) | 
 | [IOTAEditor](IOTAEditor) | interface([IUnknown](IUnknown)) | 
+| [IOTAEditorContent](IOTAEditorContent) | interface([IInterface](IInterface)) |
 | [IOTAEditorColorSpeedSetting](IOTAEditorColorSpeedSetting) | interface([IOTANotifier](IOTANotifier)) | 
 | [IOTAEditorContent](IOTAEditorContent) | interface([IInterface](IInterface)) | 
 | [IOTAEditorExplorerPersonalityTrait](IOTAEditorExplorerPersonalityTrait) | interface([IOTANotifier](IOTANotifier)) | 
