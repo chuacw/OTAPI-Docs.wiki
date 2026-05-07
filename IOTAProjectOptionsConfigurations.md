@@ -10,3 +10,14 @@ Up to Parent: [IOTAProjectOptionsConfigurations230](IOTAProjectOptionsConfigurat
 | Property | Description |
 | ------------- | ------------- |
 There are no properties.
+## Example
+```
+...
+  Project: IOTAProject;
+  LProjectOptions: IOTAProjectOptions;
+...
+      LProjectOptions := Project.ProjectOptions;
+      var LPOC: IOTAProjectOptionsConfigurations;
+      if Supports(LProjectOptions, IOTAProjectOptionsConfigurations, LPOC) then
+...      
+```
