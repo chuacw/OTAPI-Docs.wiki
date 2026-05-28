@@ -1,4 +1,5 @@
 ## Description
+IOTAProjectCurrentFolder can be obtained from an IOTAProject by querying for it.
 
 ## Hierarchy
 Up to Parent: [IInterface](IInterface)
