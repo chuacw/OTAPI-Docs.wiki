@@ -9,6 +9,9 @@ It allows you to [extend the RAD Studio IDE](http://docwiki.embarcadero.com/RADS
 | Interface name  | Inherits from |
 | ------------- | ------------- |
 | [INTAAddInOptions](INTAAddInOptions) | interface([IUnknown](IUnknown)) | 
+| [IOTACodeFormatter](IOTACodeFormatter) | interface([IInterface](IInterface)) | 
+| [IOTACodeFormatterServices370](IOTACodeFormatterServices370) | interface([IInterface](IInterface)) | 
+| [IOTACodeFormatterServices](IOTACodeFormatterServices) | interface([IOTACodeFormatterServices370](IOTACodeFormatterServices370)) |
 | [INTAComponent](INTAComponent) | interface([IUnknown](IUnknown)) | 
 | [INTACustomDockableForm](INTACustomDockableForm) | interface([IUnknown](IUnknown)) | 
 | [INTACustomDrawCodeInsightViewer](INTACustomDrawCodeInsightViewer) | interface([IUnknown](IUnknown)) | 
