@@ -9,7 +9,8 @@ When you select a node, the Project Manager creates a small TPersistent wrapper 
 <img width="775" height="226" alt="Object Inspector with a .pas node selected - Custom Build Tool, Design Class, File Name, Form Name, Full Path" src="https://github.com/user-attachments/assets/aaa0eb4d-467d-4636-bc5e-125f94000d40" />
 
 Let’s look how we control this this for a custom node.
-Step 1 - Data Class
+
+### Step 1 - Data Class
 
 The first step is the data class, derived from TPersistent:
 
@@ -64,7 +65,7 @@ begin
     Project.MarkModified;
 end;
 ```
-Step 2 - Display Names and Value Lists
+### Step 2 - Display Names and Value Lists
 
 This is the same technique the IDE uses for its own rows: register property editors for your class and override GetName. For the enum, GetValue/GetValues/SetValue give readable values in the drop-down.
 
@@ -133,7 +134,7 @@ begin
   RegisterPropertyEditor(TypeInfo(TCustomNodeStatus), TCustomNodeData, 'Status', TCustomNodeStatusProperty);
 end;
 ```
-Step 3 - The Node
+### Step 3 - The Node
 
 The public way to get a node under a project is a module creator whose GetOwner returns that project. The IDE adds the new file to the project and shows it as a file node directly under the project node. The sample uses its own extension (.cnode) so it can recognise its nodes later.
 
@@ -226,7 +227,7 @@ TCustomNodeMenuItem is a plain TNotifierObject implementing IOTALocalMenu and IO
 <img width="421" height="750" alt="image" src="https://github.com/user-attachments/assets/6e59656e-f9a3-4788-8451-62ef521e7b32" />
 <img width="501" height="375" alt="image" src="https://github.com/user-attachments/assets/3b986901-0d57-4ac0-b935-0d2a32087375" />
 
-Step 4 - Saving the Data
+### Step 4 - Saving the Data
 
 IOTAProjectFileStorage gives you a named XML section in the .dproj. AddNewSection (called in step 3) creates it; from then on, your notifier is called when the project loads, saves and closes:
 
@@ -272,7 +273,7 @@ end;
 ```
 For projects that were already open when the package was installed, the registry also loads lazily through `IOTAProjectFileStorage.GetProjectStorageNode`.
 
-Step 5 - Showing your object in the Object Inspector
+### Step 5 - Showing your object in the Object Inspector
 
 Register an IOTASelectionNotifier. When the selection changes, check whether the Project Manager’s current node is one of yours, and if so, select your object instead:
 ```pascal
@@ -351,7 +352,7 @@ end;
 <img width="1035" height="448" alt="image" src="https://github.com/user-attachments/assets/fd094862-48a3-409a-89d3-83ccf885f197" />
 <img width="775" height="342" alt="image" src="https://github.com/user-attachments/assets/589c7323-3440-4c0e-8815-143416fe26f6" />
 
-Step 6 - Register and Cleanup
+### Step 6 - Register and Cleanup
 
 Register adds the notifiers. On unload, remove them, drop any queued call, and clear the Object Inspector if it still shows one of your objects before freeing them; otherwise the Object Inspector is left pointing at freed memory.
 ```pascal
@@ -393,7 +394,7 @@ finalization
 
 `FreeCustomNodes` calls `INTAPropInspServices.SelectObjects([])` first if one of its objects is still selected.
 
-Caveats
+### Caveats
 
 * The nodes are real project files: They’re written to the .dproj as items, need to exist on disk when the project is saved, and get the file node’s icon and local menu. You can add to that menu with `IOTAProjectMenuItemCreatorNotifier`.
 * The data isn’t attached to the node: The IDE stores your section, but the only link between a node and its data is the file name. If the user renames the node, the link breaks, and the next save drops the data. An `IOTAModuleNotifier.ModuleRenamed` on each node’s module would let you re-key it (left as an exercise for…).
@@ -936,6 +937,7 @@ end;
 
 end.
 ```
+
 ```pascal
 unit CustomNodeOI.Inspector;
 
@@ -1413,7 +1415,7 @@ end.
 ---
 # Displaying something in the Object Inspector
 
-Step 1: Give each own its own ident
+### Step 1: Give each own its own ident
 
 The identifier you pass to TProjectTreeContainer.CreateNewContainer becomes the container’s ident. DPM uses one ident (DPMPackagesContainer) for all its nodes. If you copied that, the ident alone can’t tell your nodes apart, so give each node a unique one: a fixed prefix plus your own key, and never something that could be a file name.
 
@@ -1425,7 +1427,8 @@ container := TProjectTreeContainer.CreateNewContainer(parentContainer,
   displayName, cMyNodePrefix + nodeKey);
 ```
 Unique idents also keep the IDE happy: in a few places it matches sibling containers by ident, so siblings that share one can get mixed up.
-Step 2: recognise the node in the watcher
+
+### Step 2: recognise the node in the watcher
 
 IOTAProjectManager.GetCurrentSelection returns the selected container’s ident, plus its project. CreateNewContainer passes the parent’s project to the constructor, so you get the project back for your nodes too:
 
@@ -1480,7 +1483,7 @@ The property editors (step 2 of the earlier approach) and the IOTAProjectFileSto
 
 Let’s look at a concrete example:
 
-The package:
+### The package:
 ```pascal
 package DelphinusDPMStyleNode;
 
@@ -2536,7 +2539,7 @@ end;
 end.
 ```
 
-Steps:
+### Steps:
 1. Build and install the package
 <img width="775" height="373" alt="image" src="https://github.com/user-attachments/assets/0db300f3-18c0-4e0a-aeb2-c7e56aa45ecb" />
 2. Open/Create a VCL project
