@@ -8,7 +8,7 @@ When you select a node, the Project Manager creates a small TPersistent wrapper 
 
 <img width="775" height="226" alt="Object Inspector with a .pas node selected - Custom Build Tool, Design Class, File Name, Form Name, Full Path" src="https://github.com/user-attachments/assets/aaa0eb4d-467d-4636-bc5e-125f94000d40" />
 
-Let’s look how we control this this for a custom node.
+Let’s look how we control this for a custom node.
 
 ### Step 1 - Data Class
 
